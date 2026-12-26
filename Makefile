@@ -1,4 +1,4 @@
-.PHONY: setup lint typecheck test check reproduce docker clean
+.PHONY: setup lint typecheck test check demo reproduce analysis docker clean
 
 setup:            ## install pinned env + git hooks
 	uv sync
@@ -16,12 +16,21 @@ test:
 
 check: lint typecheck test   ## everything CI runs
 
-reproduce:        ## regenerate the headline number into results/results.json
-	uv run python -m mlproject.reproduce
+demo:             ## synthetic end-to-end run (no competition data) -> results/results.json
+	uv run python -m dischem.reproduce demo
 
-docker:           ## reproduce inside a clean container
-	docker build -t mlproject .
-	docker run --rm -v "$(PWD)/results:/app/results" mlproject
+reproduce:        ## rebuild the final submission from data/ (see docs/DATA_CARD.md) -> results/
+	uv run python -m dischem.reproduce final
+
+analysis:         ## gap-analysis scripts on data/ -> results/analysis/ (needs results/submission_v15a.csv)
+	uv run --with numpy --with scikit-learn python scripts/analysis/s0_template_sources.py
+	uv run --with numpy --with scikit-learn python scripts/analysis/s2_loo.py
+	uv run --with numpy --with scikit-learn python scripts/analysis/s3_test_apply.py
+	uv run --with numpy --with scikit-learn python scripts/analysis/s6_expected.py
+
+docker:           ## demo inside a clean container
+	docker build -t dischem-enrichment .
+	docker run --rm -v "$(PWD)/results:/app/results" dischem-enrichment
 
 clean:
 	rm -rf .pytest_cache .mypy_cache .ruff_cache results .coverage

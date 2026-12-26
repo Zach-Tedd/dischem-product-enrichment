@@ -18,6 +18,6 @@ jobs:
       - uses: astral-sh/setup-uv@v5
       - run: uv sync --frozen
       - run: make check
-      - run: make reproduce
+      - run: make demo   # synthetic data only; competition data is never in the repo
       - uses: actions/upload-artifact@v4
         with: { name: results, path: results/results.json }

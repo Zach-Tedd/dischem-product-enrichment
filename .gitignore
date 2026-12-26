@@ -6,9 +6,12 @@ token.pickle
 credentials*.json
 client_secret*.json
 
-# data and artifacts — publish via Hugging Face / releases instead
+# competition data, archived pages and outputs — not redistributable, never committed
 data/
 results/
+*.jsonl
+*.jsonl.gz
+*.zip
 *.pth
 *.pt
 *.pkl

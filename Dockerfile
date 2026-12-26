@@ -6,4 +6,4 @@ COPY pyproject.toml uv.lock README.md ./
 RUN uv sync --frozen --no-dev --no-install-project
 COPY src ./src
 RUN uv sync --frozen --no-dev
-CMD ["uv", "run", "--no-dev", "python", "-m", "mlproject.reproduce"]
+CMD ["uv", "run", "--no-dev", "python", "-m", "dischem.reproduce", "demo"]

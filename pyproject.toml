@@ -1,15 +1,15 @@
 [project]
-name = "mlproject"
-version = "0.1.0"
-description = "Reproducible ML project template: one command from clone to headline number."
+name = "dischem-enrichment"
+version = "1.0.0"
+description = "Product data enrichment for the Zindi Dis-Chem challenge: rules, VLM output merging, exact-SKU archive pages, validation and leaderboard-probe analysis."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [{ name = "Zachary Odhiambo" }]
 dependencies = [
-    "numpy>=1.26",
+    "json-repair>=0.30",
     "pandas>=2.2",
-    "scikit-learn>=1.5",
+    "requests>=2.32",
 ]
 
 [dependency-groups]
@@ -26,19 +26,20 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/mlproject"]
+packages = ["src/dischem"]
 
 [tool.ruff]
-line-length = 100
+line-length = 120
 target-version = "py311"
+# research scripts and Kaggle notebooks are kept exactly as they were run (see scripts/README.md)
+extend-exclude = ["scripts", "notebooks"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "N", "SIM", "NPY", "PD"]
+ignore = ["PD011"]
 
 [tool.ruff.lint.per-file-ignores]
-# seeding the legacy global RNG is the point of these files
-"src/mlproject/seed.py" = ["NPY002"]
-"tests/*" = ["NPY002", "PD901"]
+"tests/*" = ["PD901"]
 
 [tool.mypy]
 python_version = "3.11"
@@ -47,4 +48,4 @@ ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-q --cov=mlproject --cov-report=term-missing"
+addopts = "-q --cov=dischem --cov-report=term-missing"
